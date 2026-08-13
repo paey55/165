@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>เกมสระประสม ระดับมัธยม</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Tahoma,Arial,sans-serif;
+    background:linear-gradient(135deg,#dff6ff,#eee3ff,#fff3d2);
+    min-height:100vh;
+    color:#222;
+}
+
+.container{
+    width:95%;
+    max-width:1100px;
+    margin:25px auto;
+    background:white;
+    border-radius:30px;
+    padding:25px;
+    box-shadow:0 10px 35px rgba(0,0,0,.15);
+}
+
+header{
+    text-align:center;
+}
+
+header h1{
+    font-size:42px;
+    color:#405de6;
+    margin:5px;
+}
+
+header p{
+    color:#666;
+    font-size:18px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+button{
+    font-family:inherit;
+}
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    margin-top:30px;
+}
+
+.menu button{
+    min-height:130px;
+    border:0;
+    border-radius:25px;
+    font-size:21px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.menu button:hover{
+    transform:translateY(-5px);
+}
+
+.menu1{background:#ffe0ec;}
+.menu2{background:#dff5ff;}
+.menu3{background:#e2ffe8;}
+.menu4{background:#fff0bd;}
+.menu5{background:#e9ddff;}
+.menu6{background:#dfffff;}
+
+.primary{
+    background:#405de6;
+    color:white;
+    border:0;
+    padding:15px 25px;
+    border-radius:17px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.back{
+    background:#eee;
+    border:0;
+    padding:12px 20px;
+    border-radius:15px;
+    font-size:17px;
+    cursor:pointer;
+}
+
+.card{
+    background:#f8f9ff;
+    border:2px solid #edf0ff;
+    border-radius:22px;
+    padding:22px;
+    margin:18px 0;
+}
+
+.card h3{
+    margin-top:0;
+}
+
+.learn-title{
+    text-align:center;
+    font-size:65px;
+    color:#405de6;
+    font-weight:bold;
+}
+
+.learn-name{
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.parts{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:20px;
+}
+
+.part{
+    background:white;
+    padding:12px 20px;
+    border-radius:15px;
+    font-size:30px;
+    font-weight:bold;
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+.example{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.example div{
+    background:white;
+    padding:15px;
+    text-align:center;
+    border-radius:15px;
+    font-size:23px;
+    font-weight:bold;
+}
+
+.tip{
+    background:#fff6d6;
+    padding:17px;
+    border-radius:15px;
+    line-height:1.8;
+    margin:18px 0;
+}
+
+.levels{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.level{
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    cursor:pointer;
+    border:3px solid transparent;
+}
+
+.level.selected{
+    border-color:#405de6;
+}
+
+.easy{
+    background:#dfffe7;
+}
+
+.medium{
+    background:#fff2bd;
+}
+
+.hard{
+    background:#ffe0e0;
+}
+
+.quiz-info{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.info{
+    background:#f1f4ff;
+    padding:14px;
+    border-radius:15px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.timer{
+    font-size:22px;
+}
+
+.warning{
+    color:#e53935;
+}
+
+.progress{
+    height:14px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progress-bar{
+    height:100%;
+    width:0;
+    background:#405de6;
+    transition:.3s;
+}
+
+.question{
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    line-height:1.6;
+    margin:30px 0;
+}
+
+.choices{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.choice{
+    border:0;
+    background:#edf2ff;
+    border-radius:18px;
+    padding:18px;
+    min-height:70px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.choice:hover{
+    transform:scale(1.02);
+}
+
+.correct{
+    background:#8ee89e !important;
+}
+
+.wrong{
+    background:#ffaaaa !important;
+}
+
+.message{
+    text-align:center;
+    min-height:45px;
+    font-size:21px;
+    font-weight:bold;
+    margin:20px;
+}
+
+.next{
+    display:none;
+}
+
+.result{
+    text-align:center;
+}
+
+.big-score{
+    font-size:70px;
+    color:#405de6;
+    font-weight:bold;
+}
+
+.stars{
+    font-size:45px;
+    margin:15px;
+}
+
+.result-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.result-box{
+    background:#f5f7ff;
+    padding:20px;
+    border-radius:18px;
+    font-size:20px;
+}
+
+.life{
+    font-size:22px;
+    letter-spacing:3px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:13px;
+    text-align:center;
+}
+
+th{
+    background:#edf2ff;
+}
+
+ol li{
+    margin:15px 0;
+    font-size:18px;
+}
+
+@media(max-width:700px){
+
+    .menu{
+        grid-template-columns:1fr;
+    }
+
+    .levels{
+        grid-template-columns:1fr;
+    }
+
+    .quiz-info{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .choices{
+        grid-template-columns:1fr;
+    }
+
+    .example{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .result-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    header h1{
+        font-size:30px;
+    }
+
+    .question{
+        font-size:23px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= MENU ================= -->
+
+<section id="home" class="page active">
+
+<header>
+
+<h1>🌈 เกมสระประสม</h1>
+
+<p>
+เกมเรียนรู้และฝึกทักษะภาษาไทย
+</p>
+
+<p>
+🎓 ระดับมัธยม
+</p>
+
+</header>
+
+<div class="menu">
+
+<button class="menu1" onclick="showPage('learn')">
+📚<br>
+<b>เรียนรู้สระประสม</b>
+<br>
+<small>เอีย • เอือ • อัว</small>
+</button>
+
+<button class="menu2" onclick="startPractice()">
+🎮<br>
+<b>เกมฝึกฝน</b>
+<br>
+<small>ฝึกตอบคำถามหลายข้อ</small>
+</button>
+
+<button class="menu3" onclick="showPage('setup')">
+📝<br>
+<b>แบบทดสอบ</b>
+<br>
+<small>เลือกความยากและเวลา</small>
+</button>
+
+<button class="menu4" onclick="showPage('score')">
+🏆<br>
+<b>คะแนนสูงสุด</b>
+<br>
+<small>ดูคะแนนของคุณ</small>
+</button>
+
+<button class="menu5" onclick="showPage('howto')">
+❓<br>
+<b>วิธีเล่น</b>
+<br>
+<small>อ่านก่อนเริ่มเกม</small>
+</button>
+
+<button class="menu6" onclick="showPage('about')">
+ℹ️<br>
+<b>ความรู้เพิ่มเติม</b>
+<br>
+<small>สรุปเรื่องสระประสม</small>
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= LEARN ================= -->
+
+<section id="learn" class="page">
+
+<button class="back" onclick="showPage('home')">
+⬅️ กลับเมนู
+</button>
+
+<h2>📚 เรียนรู้สระประสม</h2>
+
+<div class="card">
+
+<h3>สระประสมคืออะไร?</h3>
+
+<p style="font-size:20px;line-height:1.8">
+
+สระประสม คือ สระที่เกิดจากการประสมเสียงของสระ
+ทำให้เกิดเป็นเสียงสระที่มีลักษณะเฉพาะ
+ในเกมนี้เน้น 3 ชนิด ได้แก่
+<strong>สระเอีย สระเอือ และสระอัว</strong>
+
+</p>
+
+</div>
+
+
+<!-- เอีย -->
+
+<div class="card">
+
+<div class="learn-title">
+เ-ีย
+</div>
+
+<div class="learn-name">
+สระเอีย
+</div>
+
+<div class="parts">
+
+<div class="part">เ</div>
+<div>+</div>
+<div class="part">ี</div>
+<div>+</div>
+<div class="part">ย</div>
+
+</div>
+
+<div class="tip">
+
+<strong>💡 วิธีสังเกต</strong><br>
+
+สระเอียเขียนเป็นรูป <strong>เ-ีย</strong><br>
+
+เ อยู่ด้านหน้า<br>
+ี อยู่ด้านบน<br>
+ย อยู่ด้านหลัง
+
+</div>
+
+<h3>ตัวอย่างคำ</h3>
+
+<div class="example">
+
+<div>เรียน</div>
+<div>เขียน</div>
+<div>เสีย</div>
+<div>เตียง</div>
+
+</div>
+
+<br>
+
+<button class="primary" onclick="speak('เอีย')">
+🔊 ฟังเสียงสระเอีย
+</button>
+
+</div>
+
+
+<!-- เอือ -->
+
+<div class="card">
+
+<div class="learn-title">
+เ-ือ
+</div>
+
+<div class="learn-name">
+สระเอือ
+</div>
+
+<div class="parts">
+
+<div class="part">เ</div>
+<div>+</div>
+<div class="part">ื</div>
+<div>+</div>
+<div class="part">อ</div>
+
+</div>
+
+<div class="tip">
+
+<strong>💡 วิธีสังเกต</strong><br>
+
+สระเอือเขียนเป็นรูป <strong>เ-ือ</strong><br>
+
+เ อยู่ด้านหน้า<br>
+ื อยู่ด้านบน<br>
+อ อยู่ด้านหลัง
+
+</div>
+
+<h3>ตัวอย่างคำ</h3>
+
+<div class="example">
+
+<div>เรือ</div>
+<div>เสือ</div>
+<div>เสื้อ</div>
+<div>เพื่อน</div>
+
+</div>
+
+<br>
+
+<button class="primary" onclick="speak('เอือ')">
+🔊 ฟังเสียงสระเอือ
+</button>
+
+</div>
+
+
+<!-- อัว -->
+
+<div class="card">
+
+<div class="learn-title">
+-ัว
+</div>
+
+<div class="learn-name">
+สระอัว
+</div>
+
+<div class="parts">
+
+<div class="part">ั</div>
+<div>+</div>
+<div class="part">ว</div>
+
+</div>
+
+<div class="tip">
+
+<strong>💡 วิธีสังเกต</strong><br>
+
+สระอัวเขียนเป็นรูป <strong>-ัว</strong><br>
+
+สังเกตไม้หันอากาศ <strong>ั</strong>
+และตัว <strong>ว</strong>
+
+</div>
+
+<h3>ตัวอย่างคำ</h3>
+
+<div class="example">
+
+<div>ตัว</div>
+<div>กลัว</div>
+<div>บัว</div>
+<div>สวน</div>
+
+</div>
+
+<br>
+
+<button class="primary" onclick="speak('อัว')">
+🔊 ฟังเสียงสระอัว
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h3>📌 ตารางสรุป</h3>
+
+<table>
+
+<tr>
+<th>สระ</th>
+<th>รูป</th>
+<th>ตัวอย่าง</th>
+</tr>
+
+<tr>
+<td>เอีย</td>
+<td><strong>เ-ีย</strong></td>
+<td>เรียน เขียน เสีย เตียง</td>
+</tr>
+
+<tr>
+<td>เอือ</td>
+<td><strong>เ-ือ</strong></td>
+<td>เรือ เสือ เสื้อ เพื่อน</td>
+</tr>
+
+<tr>
+<td>อัว</td>
+<td><strong>-ัว</strong></td>
+<td>ตัว กลัว บัว สวน</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- ================= SETUP ================= -->
+
+<section id="setup" class="page">
+
+<button class="back" onclick="showPage('home')">
+⬅️ กลับเมนู
+</button>
+
+<h2>📝 ตั้งค่าแบบทดสอบ</h2>
+
+<div class="card">
+
+<h3>🎯 เลือกระดับความยาก</h3>
+
+<div class="levels">
+
+<div id="easy" class="level easy selected"
+onclick="chooseLevel('easy')">
+
+<h2>🟢 ง่าย</h2>
+
+<p>จำรูปสระ</p>
+<p>เลือกคำตัวอย่าง</p>
+
+</div>
+
+<div id="medium" class="level medium"
+onclick="chooseLevel('medium')">
+
+<h2>🟡 ปานกลาง</h2>
+
+<p>จำแนกคำ</p>
+<p>เปรียบเทียบคำ</p>
+
+</div>
+
+<div id="hard" class="level hard"
+onclick="chooseLevel('hard')">
+
+<h2>🔴 ยาก</h2>
+
+<p>วิเคราะห์คำ</p>
+<p>โจทย์หลายขั้น</p>
+
+</div>
+
+</div>
+
+
+<h3>⏱️ เลือกเวลาสอบ</h3>
+
+<div class="levels">
+
+<div id="time30"
+class="level easy"
+onclick="chooseTime(30)">
+
+<h2>30 วินาที</h2>
+
+<p>⚡ เร็ว</p>
+
+</div>
+
+<div id="time60"
+class="level medium selected"
+onclick="chooseTime(60)">
+
+<h2>60 วินาที</h2>
+
+<p>⏱️ ปกติ</p>
+
+</div>
+
+<div id="time90"
+class="level hard"
+onclick="chooseTime(90)">
+
+<h2>90 วินาที</h2>
+
+<p>🧠 มีเวลาคิด</p>
+
+</div>
+
+</div>
+
+
+<button class="primary"
+style="width:100%"
+onclick="startQuiz()">
+
+🚀 เริ่มแบบทดสอบ 30 ข้อ
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= PRACTICE ================= -->
+
+<section id="practice" class="page">
+
+<button class="back" onclick="showPage('home')">
+⬅️ ออกจากเกม
+</button>
+
+<h2>🎮 เกมฝึกฝน</h2>
+
+<div class="quiz-info">
+
+<div class="info">
+ข้อ<br>
+<span id="pNumber">1</span>/30
+</div>
+
+<div class="info">
+⭐ คะแนน<br>
+<span id="pScore">0</span>
+</div>
+
+<div class="info">
+❤️ ชีวิต<br>
+<span id="pLife">❤️❤️❤️</span>
+</div>
+
+<div class="info">
+🎯 ระดับ<br>
+<span id="pLevel">ผสม</span>
+</div>
+
+<div class="info">
+⏱️ เวลา<br>
+<span id="pTimer">ไม่จำกัด</span>
+</div>
+
+</div>
+
+<div class="progress">
+<div id="pProgress" class="progress-bar"></div>
+</div>
+
+<div id="pQuestion" class="question">
+</div>
+
+<div id="pChoices" class="choices">
+</div>
+
+<div id="pMessage" class="message">
+</div>
+
+<button id="pNext"
+class="primary next"
+onclick="nextPractice()">
+
+➡️ ข้อต่อไป
+
+</button>
+
+</section>
+
+
+<!-- ================= QUIZ ================= -->
+
+<section id="quiz" class="page">
+
+<h2>📝 แบบทดสอบสระประสม</h2>
+
+<div class="quiz-info">
+
+<div class="info">
+ข้อ<br>
+<span id="qNumber">1</span>/30
+</div>
+
+<div class="info">
+⭐ คะแนน<br>
+<span id="qScore">0</span>
+</div>
+
+<div class="info">
+🎯 ระดับ<br>
+<span id="qLevel">ง่าย</span>
+</div>
+
+<div class="info">
+⏱️ เวลา<br>
+<span id="qTimer">60</span>
+</div>
+
+<div class="info">
+🏆 สูงสุด<br>
+<span id="qHigh">0</span>
+</div>
+
+</div>
+
+<div class="progress">
+<div id="qProgress" class="progress-bar"></div>
+</div>
+
+<div id="qQuestion" class="question">
+</div>
+
+<div id="qChoices" class="choices">
+</div>
+
+<div id="qMessage" class="message">
+</div>
+
+<button id="qNext"
+class="primary next"
+onclick="nextQuiz()">
+
+➡️ ข้อต่อไป
+
+</button>
+
+</section>
+
+
+<!-- ================= RESULT ================= -->
+
+<section id="result" class="page result">
+
+<h2>🎉 สรุปผลการเล่น</h2>
+
+<div class="big-score">
+<span id="finalScore">0</span>
+</div>
+
+<div id="finalStars" class="stars">
+</div>
+
+<h2 id="finalText">
+</h2>
+
+<div class="result-grid">
+
+<div class="result-box">
+✅ ถูก
+<br>
+<strong id="correct">0</strong>
+</div>
+
+<div class="result-box">
+❌ ผิด
+<br>
+<strong id="wrong">0</strong>
+</div>
+
+<div class="result-box">
+⏱️ เวลา
+<br>
+<strong id="usedTime">0</strong>
+วินาที
+</div>
+
+<div class="result-box">
+🏆 คะแนนสูงสุด
+<br>
+<strong id="resultHigh">0</strong>
+</div>
+
+</div>
+
+<br>
+
+<button class="primary"
+onclick="showPage('setup')">
+
+🔄 ทำแบบทดสอบอีกครั้ง
+
+</button>
+
+<br><br>
+
+<button class="back"
+onclick="showPage('home')">
+
+🏠 กลับเมนู
+
+</button>
+
+</section>
+
+
+<!-- ================= SCORE ================= -->
+
+<section id="score" class="page">
+
+<button class="back"
+onclick="showPage('home')">
+
+⬅️ กลับเมนู
+
+</button>
+
+<div class="card result">
+
+<h2>🏆 คะแนนสูงสุด</h2>
+
+<div class="big-score">
+<span id="highScore">0</span>
+</div>
+
+<div class="stars">
+⭐ ⭐ ⭐ ⭐ ⭐
+</div>
+
+<p>
+คะแนนสูงสุดจะถูกเก็บไว้ในเครื่อง
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ================= HOW TO ================= -->
+
+<section id="howto" class="page">
+
+<button class="back"
+onclick="showPage('home')">
+
+⬅️ กลับเมนู
+
+</button>
+
+<h2>❓ วิธีเล่น</h2>
+
+<div class="card">
+
+<h3>📚 1. เรียนรู้</h3>
+
+<p>
+เข้าเมนู “เรียนรู้สระประสม”
+เพื่อศึกษาสระเอีย เ-ีย,
+สระเอือ เ-ือ และสระอัว -ัว
+</p>
+
+<h3>🎮 2. เกมฝึกฝน</h3>
+
+<p>
+ตอบคำถามจำนวน 30 ข้อ
+ระบบจะสุ่มคำถามให้
+</p>
+
+<p>
+มี ❤️ 3 ชีวิต
+ตอบผิดจะเสียชีวิต 1 ดวง
+</p>
+
+<h3>📝 3. แบบทดสอบ</h3>
+
+<p>
+เลือกได้ 3 ระดับ
+</p>
+
+<ul>
+
+<li>🟢 ง่าย</li>
+
+<li>🟡 ปานกลาง</li>
+
+<li>🔴 ยาก</li>
+
+</ul>
+
+<h3>⏱️ 4. จับเวลา</h3>
+
+<p>
+เลือกเวลาได้ 30 / 60 / 90 วินาที
+</p>
+
+<p>
+เมื่อหมดเวลาระบบจะจบการสอบทันที
+</p>
+
+<h3>⭐ 5. การให้คะแนน</h3>
+
+<p>
+ตอบถูก 1 ข้อ = 1 คะแนน
+</p>
+
+<p>
+ยิ่งตอบถูกมากยิ่งได้ดาวมาก
+</p>
+
+<h3>🏆 6. คะแนนสูงสุด</h3>
+
+<p>
+ระบบจะบันทึกคะแนนสูงสุดไว้ในเครื่องอัตโนมัติ
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="page">
+
+<button class="back"
+onclick="showPage('home')">
+
+⬅️ กลับเมนู
+
+</button>
+
+<h2>ℹ️ ความรู้เพิ่มเติม</h2>
+
+<div class="card">
+
+<h3>🔵 สระเอีย เ-ีย</h3>
+
+<p>
+ตัวอย่าง:
+<strong>เรียน เขียน เสีย เตียง เปลี่ยน</strong>
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🟢 สระเอือ เ-ือ</h3>
+
+<p>
+ตัวอย่าง:
+<strong>เรือ เสือ เสื้อ เพื่อน เกลือ</strong>
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🟠 สระอัว -ัว</h3>
+
+<p>
+ตัวอย่าง:
+<strong>ตัว กลัว บัว สวน ช่วย</strong>
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* ======================================================
+ข้อมูลข้อสอบ
+====================================================== */
+
+const questions = [
+
+/* EASY */
+
+{
+level:"easy",
+q:"คำใดมีสระเอีย",
+choices:["เรียน","เรือ","ตัว","สวน"],
+answer:"เรียน"
+},
+
+{
+level:"easy",
+q:"คำใดมีสระเอือ",
+choices:["เสือ","เขียน","กลัว","เสีย"],
+answer:"เสือ"
+},
+
+{
+level:"easy",
+q:"คำใดมีสระอัว",
+choices:["ตัว","เรือ","เรียน","เสีย"],
+answer:"ตัว"
+},
+
+{
+level:"easy",
+q:"รูปของสระเอียคือข้อใด",
+choices:["เ-ีย","เ-ือ","-ัว","-า"],
+answer:"เ-ีย"
+},
+
+{
+level:"easy",
+q:"รูปของสระเอือคือข้อใด",
+choices:["เ-ือ","เ-ีย","-ัว","-ี"],
+answer:"เ-ือ"
+},
+
+{
+level:"easy",
+q:"รูปของสระอัวคือข้อใด",
+choices:["-ัว","เ-ีย","เ-ือ","-า"],
+answer:"-ัว"
+},
+
+{
+level:"easy",
+q:"คำว่า “เรือ” เป็นสระอะไร",
+choices:["เอีย","เอือ","อัว","อา"],
+answer:"เอือ"
+},
+
+{
+level:"easy",
+q:"คำว่า “กลัว” เป็นสระอะไร",
+choices:["เอีย","เอือ","อัว","อี"],
+answer:"อัว"
+},
+
+{
+level:"easy",
+q:"คำว่า “เขียน” เป็นสระอะไร",
+choices:["เอีย","เอือ","อัว","อู"],
+answer:"เอีย"
+},
+
+{
+level:"easy",
+q:"คำใดมีสระเอีย",
+choices:["เสีย","เสือ","สวน","ตัว"],
+answer:"เสีย"
+},
+
+{
+level:"easy",
+q:"คำใดมีสระเอือ",
+choices:["เพื่อน","เตียง","ตัว","เรียน"],
+answer:"เพื่อน"
+},
+
+{
+level:"easy",
+q:"คำใดมีสระอัว",
+choices:["บัว","เรือ","เขียน","เสีย"],
+answer:"บัว"
+},
+
+{
+level:"easy",
+q:"คำใดไม่ใช่สระเอีย",
+choices:["เรียน","เสีย","เรือ","เขียน"],
+answer:"เรือ"
+},
+
+{
+level:"easy",
+q:"คำใดไม่ใช่สระเอือ",
+choices:["เรือ","เสือ","เรียน","เสื้อ"],
+answer:"เรียน"
+},
+
+{
+level:"easy",
+q:"คำใดไม่ใช่สระอัว",
+choices:["ตัว","กลัว","เรือ","บัว"],
+answer:"เรือ"
+},
+
+{
+level:"easy",
+q:"คำว่า “เตียง” เป็นสระอะไร",
+choices:["เอีย","เอือ","อัว","อา"],
+answer:"เอีย"
+},
+
+{
+level:"easy",
+q:"คำว่า “เสื้อ” เป็นสระอะไร",
+choices:["เอีย","เอือ","อัว","อา"],
+answer:"เอือ"
+},
+
+{
+level:"easy",
+q:"คำว่า “บัว” เป็นสระอะไร",
+choices:["เอีย","เอือ","อัว","อา"],
+answer:"อัว"
+},
+
+{
+level:"easy",
+q:"ข้อใดเป็นคำสระเอีย",
+choices:["เตียง","เสือ","กลัว","สวน"],
+answer:"เตียง"
+},
+
+{
+level:"easy",
+q:"ข้อใดเป็นคำสระเอือ",
+choices:["เกลือ","เขียน","ตัว","เรียน"],
+answer:"เกลือ"
+},
+
+
+/* MEDIUM */
+
+{
+level:"medium",
+q:"ข้อใดมีสระเอียทั้งสองคำ",
+choices:[
+"เรียน–เขียน",
+"เรือ–เสือ",
+"ตัว–กลัว",
+"สวน–บัว"
+],
+answer:"เรียน–เขียน"
+},
+
+{
+level:"medium",
+q:"ข้อใดมีสระเอือทั้งสองคำ",
+choices:[
+"เรือ–เสื้อ",
+"เรียน–เสีย",
+"ตัว–บัว",
+"เขียน–เตียง"
+],
+answer:"เรือ–เสื้อ"
+},
+
+{
+level:"medium",
+q:"ข้อใดมีสระอัวทั้งสองคำ",
+choices:[
+"กลัว–บัว",
+"เรียน–เสีย",
+"เรือ–เสือ",
+"เขียน–เตียง"
+],
+answer:"กลัว–บัว"
+},
+
+{
+level:"medium",
+q:"คำใดแตกต่างจากคำอื่น",
+choices:["เรียน","เขียน","เตียง","เรือ"],
+answer:"เรือ"
+},
+
+{
+level:"medium",
+q:"คำใดแตกต่างจากคำอื่น",
+choices:["เรือ","เสือ","เสื้อ","เรียน"],
+answer:"เรียน"
+},
+
+{
+level:"medium",
+q:"คำใดแตกต่างจากคำอื่น",
+choices:["ตัว","กลัว","บัว","เพื่อน"],
+answer:"เพื่อน"
+},
+
+{
+level:"medium",
+q:"คำใดมีสระประเภทเดียวกับ “เตียง”",
+choices:["เสีย","เสือ","บัว","สวน"],
+answer:"เสีย"
+},
+
+{
+level:"medium",
+q:"คำใดมีสระประเภทเดียวกับ “เรือ”",
+choices:["เสื้อ","เรียน","กลัว","เขียน"],
+answer:"เสื้อ"
+},
+
+{
+level:"medium",
+q:"คำใดมีสระประเภทเดียวกับ “ตัว”",
+choices:["กลัว","เรือ","เสีย","เขียน"],
+answer:"กลัว"
+},
+
+{
+level:"medium",
+q:"ข้อใดเรียง เอีย → เอือ → อัว",
+choices:[
+"เรียน → เรือ → ตัว",
+"เรือ → เรียน → ตัว",
+"ตัว → เรือ → เรียน",
+"เรียน → ตัว → เรือ"
+],
+answer:"เรียน → เรือ → ตัว"
+},
+
+{
+level:"medium",
+q:"ข้อใดเป็นสระเอียทั้งหมด",
+choices:[
+"เรียน เขียน เสีย",
+"เรือ เสือ เสื้อ",
+"ตัว กลัว บัว",
+"เรียน เรือ ตัว"
+],
+answer:"เรียน เขียน เสีย"
+},
+
+{
+level:"medium",
+q:"ข้อใดเป็นสระเอือทั้งหมด",
+choices:[
+"เรือ เสือ เสื้อ",
+"เรียน เขียน เสีย",
+"ตัว กลัว บัว",
+"เรียน เรือ ตัว"
+],
+answer:"เรือ เสือ เสื้อ"
+},
+
+{
+level:"medium",
+q:"ข้อใดเป็นสระอัวทั้งหมด",
+choices:[
+"ตัว กลัว บัว",
+"เรือ เสือ เสื้อ",
+"เรียน เขียน เสีย",
+"เรียน เรือ ตัว"
+],
+answer:"ตัว กลัว บัว"
+},
+
+{
+level:"medium",
+q:"ข้อใดจับคู่สระกับคำถูกต้อง",
+choices:[
+"เอีย–เรียน",
+"เอือ–ตัว",
+"อัว–เรือ",
+"เอีย–เสือ"
+],
+answer:"เอีย–เรียน"
+},
+
+{
+level:"medium",
+q:"ข้อใดจับคู่สระผิด",
+choices:[
+"เอีย–เขียน",
+"เอือ–เรือ",
+"อัว–กลัว",
+"เอือ–เรียน"
+],
+answer:"เอือ–เรียน"
+},
+
+
+/* HARD */
+
+{
+level:"hard",
+q:"ข้อใดจำแนกสระได้ถูกต้องทั้งหมด",
+choices:[
+"เรียน=เอีย, เรือ=เอือ, ตัว=อัว",
+"เรียน=เอือ, เรือ=อัว, ตัว=เอีย",
+"เรียน=อัว, เรือ=เอีย, ตัว=เอือ",
+"เรียน=เอีย, เรือ=อัว, ตัว=เอือ"
+],
+answer:"เรียน=เอีย, เรือ=เอือ, ตัว=อัว"
+},
+
+{
+level:"hard",
+q:"ข้อใดมีคำไม่อยู่ในกลุ่มเดียวกัน",
+choices:[
+"เรียน–เสีย–เขียน",
+"เรือ–เสือ–เสื้อ",
+"ตัว–กลัว–บัว",
+"เรียน–เสือ–บัว"
+],
+answer:"เรียน–เสือ–บัว"
+},
+
+{
+level:"hard",
+q:"คำใดมีรูปสระเดียวกับ “เรือ”",
+choices:["เพื่อน","เตียง","กลัว","เขียน"],
+answer:"เพื่อน"
+},
+
+{
+level:"hard",
+q:"คำใดมีรูปสระเดียวกับ “เรียน”",
+choices:["เปลี่ยน","เสื้อ","เรือ","กลัว"],
+answer:"เปลี่ยน"
+},
+
+{
+level:"hard",
+q:"คำใดมีรูปสระเดียวกับ “ตัว”",
+choices:["ช่วย","เพื่อน","เรียน","เขียน"],
+answer:"ช่วย"
+},
+
+{
+level:"hard",
+q:"ข้อใดเรียง เอีย → เอือ → อัว ถูกต้อง",
+choices:[
+"เขียน → เพื่อน → กลัว",
+"เรือ → เรียน → ตัว",
+"ตัว → เสือ → เสีย",
+"เพื่อน → เขียน → กลัว"
+],
+answer:"เขียน → เพื่อน → กลัว"
+},
+
+{
+level:"hard",
+q:"ข้อใดมีสระเอียและเอือ",
+choices:[
+"เรียน – เรือ",
+"ตัว – กลัว",
+"บัว – สวน",
+"กลัว – เรียน"
+],
+answer:"เรียน – เรือ"
+},
+
+{
+level:"hard",
+q:"ข้อใดมีสระเอือและอัว",
+choices:[
+"เรือ – กลัว",
+"เรียน – เขียน",
+"เสีย – เตียง",
+"เพื่อน – เสื้อ"
+],
+answer:"เรือ – กลัว"
+},
+
+{
+level:"hard",
+q:"ข้อใดมีสระเอียและอัว",
+choices:[
+"เขียน – ตัว",
+"เรือ – เสือ",
+"เพื่อน – เสื้อ",
+"เรียน – เสีย"
+],
+answer:"เขียน – ตัว"
+},
+
+{
+level:"hard",
+q:"ข้อใดมีสระประสมครบทั้ง 3 ชนิด",
+choices:[
+"เรียน – เรือ – ตัว",
+"เรียน – เขียน – เสีย",
+"เรือ – เสือ – เสื้อ",
+"ตัว – กลัว – บัว"
+],
+answer:"เรียน – เรือ – ตัว"
+},
+
+{
+level:"hard",
+q:"ข้อใดเรียง เอือ → อัว → เอีย",
+choices:[
+"เสือ → ตัว → เขียน",
+"เรียน → กลัว → เรือ",
+"ตัว → เสือ → เรียน",
+"เขียน → ตัว → เรือ"
+],
+answer:"เสือ → ตัว → เขียน"
+},
+
+{
+level:"hard",
+q:"ข้อใดเรียง อัว → เอีย → เอือ",
+choices:[
+"กลัว → เรียน → เรือ",
+"เรือ → ตัว → เขียน",
+"เรียน → เรือ → กลัว",
+"ตัว → เสือ → เรียน"
+],
+answer:"กลัว → เรียน → เรือ"
+},
+
+{
+level:"hard",
+q:"คำใดมีชนิดสระต่างจากคำอื่น",
+choices:[
+"เรียน",
+"เขียน",
+"เตียง",
+"เรือ"
+],
+answer:"เรือ"
+},
+
+{
+level:"hard",
+q:"ข้อใดจับคู่คำกับสระผิด",
+choices:[
+"เขียน – เอีย",
+"เสื้อ – เอือ",
+"กลัว – อัว",
+"เรือ – เอีย"
+],
+answer:"เรือ – เอีย"
+},
+
+{
+level:"hard",
+q:"ข้อใดจับคู่คำกับสระถูกต้องทั้งหมด",
+choices:[
+"เรียน–เอีย, เรือ–เอือ, ตัว–อัว",
+"เรียน–เอือ, เรือ–เอีย, ตัว–อัว",
+"เรียน–อัว, เรือ–เอือ, ตัว–เอีย",
+"เรียน–เอีย, เรือ–อัว, ตัว–เอือ"
+],
+answer:"เรียน–เอีย, เรือ–เอือ, ตัว–อัว"
+}
+
+];
+
+
+/* ======================================================
+ตัวแปรเกม
+====================================================== */
+
+let selectedLevel="easy";
+
+let selectedTime=60;
+
+let quizQuestions=[];
+
+let quizIndex=0;
+
+let quizScore=0;
+
+let quizAnswered=false;
+
+let timerInterval=null;
+
+let timeLeft=60;
+
+let quizStartTime=0;
+
+
+/* ฝึกฝน */
+
+let practiceQuestions=[];
+
+let practiceIndex=0;
+
+let practiceScore=0;
+
+let practiceLife=3;
+
+let practiceAnswered=false;
+
+
+/* ======================================================
+เปลี่ยนหน้า
+====================================================== */
+
+function showPage(id){
+
+document.querySelectorAll(".page")
+.forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(id)
+.classList.add("active");
+
+}
+
+
+/* ======================================================
+เสียง
+====================================================== */
+
+function speak(text){
+
+if("speechSynthesis" in window){
+
+let speech=
+new SpeechSynthesisUtterance(text);
+
+speech.lang="th-TH";
+
+speech.rate=.8;
+
+speechSynthesis.cancel();
+
+speechSynthesis.speak(speech);
+
+}
+
+}
+
+
+/* ======================================================
+เลือกความยาก
+====================================================== */
+
+function chooseLevel(level){
+
+selectedLevel=level;
+
+document.querySelectorAll(".levels:first-of-type .level")
+.forEach(x=>{
+x.classList.remove("selected");
+});
+
+document.getElementById(level)
+.classList.add("selected");
+
+}
+
+
+/* ======================================================
+เลือกเวลา
+====================================================== */
+
+function chooseTime(time){
+
+selectedTime=time;
+
+document.getElementById("time30")
+.classList.remove("selected");
+
+document.getElementById("time60")
+.classList.remove("selected");
+
+document.getElementById("time90")
+.classList.remove("selected");
+
+if(time===30)
+document.getElementById("time30")
+.classList.add("selected");
+
+if(time===60)
+document.getElementById("time60")
+.classList.add("selected");
+
+if(time===90)
+document.getElementById("time90")
+.classList.add("selected");
+
+}
+
+
+/* ======================================================
+สุ่ม
+====================================================== */
+
+function shuffle(array){
+
+for(let i=array.length-1;i>0;i--){
+
+let j=Math.floor(Math.random()*(i+1));
+
+[array[i],array[j]]
+=[
+array[j],
+array[i]
+];
+
+}
+
+return array;
+
+}
+
+
+/* ======================================================
+โหมดฝึกฝน
+====================================================== */
+
+function startPractice(){
+
+practiceQuestions=
+shuffle([...questions])
+.slice(0,30);
+
+practiceIndex=0;
+
+practiceScore=0;
+
+practiceLife=3;
+
+showPage("practice");
+
+loadPractice();
+
+}
+
+
+function loadPractice(){
+
+practiceAnswered=false;
+
+let q=
+practiceQuestions[practiceIndex];
+
+document.getElementById("pNumber")
+.textContent=practiceIndex+1;
+
+document.getElementById("pScore")
+.textContent=practiceScore;
+
+document.getElementById("pLife")
+.textContent=
+"❤️".repeat(practiceLife);
+
+document.getElementById("pLevel")
+.textContent=
+levelName(q.level);
+
+document.getElementById("pQuestion")
+.textContent=q.q;
+
+document.getElementById("pMessage")
+.textContent="";
+
+document.getElementById("pNext")
+.style.display="none";
+
+document.getElementById("pProgress")
+.style.width=
+((practiceIndex)/30*100)+"%";
+
+
+let box=
+document.getElementById("pChoices");
+
+box.innerHTML="";
+
+
+shuffle([...q.choices])
+.forEach(choice=>{
+
+let btn=
+document.createElement("button");
+
+btn.className="choice";
+
+btn.textContent=choice;
+
+btn.onclick=
+()=>answerPractice(btn,choice);
+
+box.appendChild(btn);
+
+});
+
+}
+
+
+function answerPractice(button,choice){
+
+if(practiceAnswered)return;
+
+practiceAnswered=true;
+
+let q=
+practiceQuestions[practiceIndex];
+
+if(choice===q.answer){
+
+button.classList.add("correct");
+
+practiceScore++;
+
+document.getElementById("pMessage")
+.textContent=
+"🎉 ถูกต้อง! +1 คะแนน";
+
+}else{
+
+button.classList.add("wrong");
+
+practiceLife--;
+
+document.getElementById("pMessage")
+.textContent=
+"❌ ผิด! คำตอบคือ "+q.answer;
+
+document.getElementById("pLife")
+.textContent=
+"❤️".repeat(practiceLife);
+
+showCorrect("#pChoices",q.answer);
+
+}
+
+document.getElementById("pScore")
+.textContent=practiceScore;
+
+document.getElementById("pNext")
+.style.display="inline-block";
+
+}
+
+
+function nextPractice(){
+
+if(practiceLife<=0){
+
+finishPractice("❤️ หมดชีวิตแล้ว!");
+
+return;
+
+}
+
+practiceIndex++;
+
+if(practiceIndex>=practiceQuestions.length){
+
+finishPractice("🎉 ทำครบทุกข้อแล้ว!");
+
+return;
+
+}
+
+loadPractice();
+
+}
+
+
+function finishPractice(message){
+
+let high=
+Number(localStorage.getItem("vowelHighScore")||0);
+
+if(practiceScore>high){
+
+localStorage.setItem(
+"vowelHighScore",
+practiceScore
+);
+
+}
+
+alert(
+message+
+"\n\nคะแนนของคุณ "+practiceScore+
+" / "+practiceQuestions.length
+);
+
+updateHighScore();
+
+showPage("home");
+
+}
+
+
+/* ======================================================
+เริ่มแบบทดสอบ
+====================================================== */
+
+function startQuiz(){
+
+clearInterval(timerInterval);
+
+let selected=
+questions.filter(q=>
+q.level===selectedLevel
+);
+
+let others=
+questions.filter(q=>
+q.level!==selectedLevel
+);
+
+quizQuestions=
+shuffle([
+...selected,
+...shuffle(others)
+]).slice(0,30);
+
+quizIndex=0;
+
+quizScore=0;
+
+timeLeft=selectedTime;
+
+quizStartTime=Date.now();
+
+document.getElementById("qHigh")
+.textContent=
+localStorage.getItem("vowelHighScore")||0;
+
+showPage("quiz");
+
+loadQuiz();
+
+startTimer();
+
+}
+
+
+/* ======================================================
+โหลดคำถาม
+====================================================== */
+
+function loadQuiz(){
+
+quizAnswered=false;
+
+let q=
+quizQuestions[quizIndex];
+
+document.getElementById("qNumber")
+.textContent=quizIndex+1;
+
+document.getElementById("qScore")
+.textContent=quizScore;
+
+document.getElementById("qLevel")
+.textContent=
+levelName(q.level);
+
+document.getElementById("qQuestion")
+.textContent=q.q;
+
+document.getElementById("qMessage")
+.textContent="";
+
+document.getElementById("qNext")
+.style.display="none";
+
+document.getElementById("qProgress")
+.style.width=
+(quizIndex/30*100)+"%";
+
+
+let box=
+document.getElementById("qChoices");
+
+box.innerHTML="";
+
+
+shuffle([...q.choices])
+.forEach(choice=>{
+
+let btn=
+document.createElement("button");
+
+btn.className="choice";
+
+btn.textContent=choice;
+
+btn.onclick=
+()=>answerQuiz(btn,choice);
+
+box.appendChild(btn);
+
+});
+
+}
+
+
+/* ======================================================
+ตรวจคำตอบ
+====================================================== */
+
+function answerQuiz(button,choice){
+
+if(quizAnswered)return;
+
+quizAnswered=true;
+
+let q=
+quizQuestions[quizIndex];
+
+if(choice===q.answer){
+
+button.classList.add("correct");
+
+quizScore++;
+
+document.getElementById("qMessage")
+.textContent=
+"✅ ถูกต้อง! +1 คะแนน";
+
+}else{
+
+button.classList.add("wrong");
+
+document.getElementById("qMessage")
+.textContent=
+"❌ คำตอบที่ถูกคือ "+q.answer;
+
+showCorrect("#qChoices",q.answer);
+
+}
+
+document.getElementById("qScore")
+.textContent=quizScore;
+
+document.getElementById("qNext")
+.style.display="inline-block";
+
+}
+
+
+/* ======================================================
+ข้อต่อไป
+====================================================== */
+
+function nextQuiz(){
+
+quizIndex++;
+
+if(quizIndex>=quizQuestions.length){
+
+finishQuiz(false);
+
+}else{
+
+loadQuiz();
+
+}
+
+}
+
+
+/* ======================================================
+จับเวลา
+====================================================== */
+
+function startTimer(){
+
+clearInterval(timerInterval);
+
+updateTimer();
+
+timerInterval=
+setInterval(()=>{
+
+timeLeft--;
+
+updateTimer();
+
+if(timeLeft<=0){
+
+clearInterval(timerInterval);
+
+finishQuiz(true);
+
+}
+
+},1000);
+
+}
+
+
+function updateTimer(){
+
+let timer=
+document.getElementById("qTimer");
+
+timer.textContent=timeLeft;
+
+if(timeLeft<=10){
+
+timer.style.color="#e53935";
+
+}else{
+
+timer.style.color="inherit";
+
+}
+
+}
+
+
+/* ======================================================
+จบแบบทดสอบ
+====================================================== */
+
+function finishQuiz(timeout){
+
+clearInterval(timerInterval);
+
+let used=
+Math.round(
+(Date.now()-quizStartTime)/1000
+);
+
+let oldHigh=
+Number(
+localStorage.getItem("vowelHighScore")||0
+);
+
+if(quizScore>oldHigh){
+
+localStorage.setItem(
+"vowelHighScore",
+quizScore
+);
+
+}
+
+let total=quizQuestions.length;
+
+let wrong=total-quizScore;
+
+document.getElementById("finalScore")
+.textContent=
+quizScore+" / "+total;
+
+document.getElementById("correct")
+.textContent=quizScore;
+
+document.getElementById("wrong")
+.textContent=wrong;
+
+document.getElementById("usedTime")
+.textContent=used;
+
+document.getElementById("resultHigh")
+.textContent=
+localStorage.getItem("vowelHighScore")||0;
+
+
+let stars="";
+
+let text="";
+
+
+if(quizScore>=27){
+
+stars="⭐⭐⭐⭐⭐";
+
+text="🏆 ยอดเยี่ยมมาก!";
+
+}
+
+else if(quizScore>=23){
+
+stars="⭐⭐⭐⭐";
+
+text="🌟 เก่งมาก!";
+
+}
+
+else if(quizScore>=18){
+
+stars="⭐⭐⭐";
+
+text="😊 ทำได้ดี!";
+
+}
+
+else if(quizScore>=12){
+
+stars="⭐⭐";
+
+text="💪 พยายามอีกนิด!";
+
+}
+
+else{
+
+stars="⭐";
+
+text="📚 กลับไปทบทวนบทเรียนอีกครั้ง";
+
+}
+
+
+if(timeout){
+
+text="⏰ หมดเวลา! "+text;
+
+}
+
+
+document.getElementById("finalStars")
+.textContent=stars;
+
+document.getElementById("finalText")
+.textContent=text;
+
+showPage("result");
+
+}
+
+
+/* ======================================================
+แสดงคำตอบที่ถูก
+====================================================== */
+
+function showCorrect(container,answer){
+
+document.querySelectorAll(
+container+" button"
+)
+.forEach(btn=>{
+
+if(btn.textContent===answer){
+
+btn.classList.add("correct");
+
+}
+
+});
+
+}
+
+
+/* ======================================================
+ชื่อระดับ
+====================================================== */
+
+function levelName(level){
+
+if(level==="easy")
+return "🟢 ง่าย";
+
+if(level==="medium")
+return "🟡 ปานกลาง";
+
+return "🔴 ยาก";
+
+}
+
+
+/* ======================================================
+คะแนนสูงสุด
+====================================================== */
+
+function updateHighScore(){
+
+let score=
+localStorage.getItem("vowelHighScore")||0;
+
+document.getElementById("highScore")
+.textContent=score;
+
+}
+
+updateHighScore();
+
+</script>
+
+</body>
+</html>
